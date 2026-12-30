@@ -1,0 +1,9 @@
+FROM openjdk:21
+SHELL ["/bin/bash", "-c"]
+ONBUILD WORKDIR /app
+
+ONBUILD COPY pom.xml .
+ONBUILD COPY app/ ./app/
+ONBUILD RUN apt-get update && apt-get install -y maven && mvn package
+
+ONBUILD CMD ["java", "-jar", "target/app.jar"]

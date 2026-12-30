@@ -1,0 +1,33 @@
+services:
+  jenkins:
+    build:
+      context: .
+      dockerfile: jenkins/Dockerfile
+      
+    container_name: whanos-jenkins
+    
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    environment:
+      JENKINS_ADMIN_ID: ${JENKINS_ADMIN_ID}
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD}
+      CASC_JENKINS_CONFIG: "/var/jenkins_home/casc.yml"
+      IMAGE_REGISTRY: ${IMAGE_REGISTRY}
+      JAVA_OPTS: ${JAVA_OPTS}
+      ACR_USER: ${ACR_USER}
+      ACR_PASS: ${ACR_PASS}
+      AZURE_CLIENT_ID: ${AZURE_CLIENT_ID}
+      AZURE_CLIENT_SECRET: ${AZURE_CLIENT_SECRET}
+      AZURE_TENANT_ID: ${AZURE_TENANT_ID}
+      AZURE_SUBSCRIPTION_ID: ${AZURE_SUBSCRIPTION_ID}
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./jenkins/casc.yml:/var/jenkins_home/casc.yml:ro
+      - ./jenkins/dsl:/var/jenkins_home/dsl:ro
+      - ./jenkins/init.groovy.d:/var/jenkins_home/init.groovy.d:ro
+    restart: always
+
+volumes:
+  jenkins_home:

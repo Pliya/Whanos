@@ -1,0 +1,9 @@
+FROM gcc:15.2
+SHELL ["/bin/bash", "-c"]
+WORKDIR /app
+
+COPY Makefile .
+COPY app/ ./app/
+
+RUN make
+CMD ["./compiled-app"]

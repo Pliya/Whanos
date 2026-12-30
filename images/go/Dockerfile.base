@@ -1,0 +1,11 @@
+FROM golang:1.25
+SHELL ["/bin/bash", "-c"]
+
+ONBUILD WORKDIR /app
+ONBUILD COPY app/ .
+
+ONBUILD RUN go mod init example.com/mon-app && go mod tidy
+
+ONBUILD RUN go build -o compiled-app .
+
+ONBUILD CMD ["./compiled-app"]

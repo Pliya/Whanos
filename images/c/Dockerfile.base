@@ -1,0 +1,9 @@
+FROM gcc:13.2
+SHELL ["/bin/bash", "-c"]
+ONBUILD WORKDIR /app
+
+ONBUILD COPY Makefile .
+ONBUILD COPY app/ ./app/
+ONBUILD RUN make
+
+ONBUILD CMD ["./compiled-app"]

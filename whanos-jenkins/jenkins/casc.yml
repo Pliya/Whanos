@@ -1,0 +1,50 @@
+jenkins:
+    systemMessage: "Whanos Jenkins -- auto-deploy platform"
+    numExecutors: 2
+    securityRealm:
+        local:
+            allowsSignup: false
+            users:
+                - id: "${JENKINS_ADMIN_ID}"
+                  password: "${JENKINS_ADMIN_PASSWORD}"
+    authorizationStrategy:
+        loggedInUsersCanDoAnything:
+            allowAnonymousRead: false
+
+    clouds:
+      - docker:
+          name: "docker"
+          dockerApi:
+            dockerHost:
+              uri: "unix:///var/run/docker.sock"
+          templates:
+            - labelString: "docker"
+              dockerTemplateBase:
+                image: "jenkins/inbound-agent:latest"
+              remoteFs: "/home/jenkins"
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - usernamePassword:
+              id: "acr-credentials"
+              username: "${ACR_USER}"
+              password: "${ACR_PASS}"
+          - string:
+              id: "azure-client-id"
+              secret: "${AZURE_CLIENT_ID}"
+          - string:
+              id: "azure-client-secret"
+              secret: "${AZURE_CLIENT_SECRET}"
+          - string:
+              id: "azure-tenant-id"
+              secret: "${AZURE_TENANT_ID}"
+          - string:
+              id: "azure-subscription-id"
+              secret: "${AZURE_SUBSCRIPTION_ID}"
+
+
+unclassified:
+    location:
+      url: http://4.211.249.31:8080/

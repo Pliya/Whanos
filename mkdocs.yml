@@ -1,0 +1,34 @@
+site_name: WHANOS - Automated DevOps Platform
+site_description: Documentation du projet WHANOS - Déploiement automatisé multi-langage sur Azure (Terraform, Jenkins, AKS)
+site_author: Gabriel, Kevin POLY and Aurel PLIYA
+repo_url: https://github.com/EpitechPGE3-2025/G-DOP-500-PAR-5-1-whanos-2
+theme:
+  name: material
+  language: fr
+  features:
+    - navigation.instant
+    - navigation.expand
+    - content.code.annotate
+    - search.suggest
+    - content.tabs.link
+  palette:
+    primary: indigo
+    accent: cyan
+  icon:
+    logo: material/docker
+  font:
+    text: "Inter"
+    code: "JetBrains Mono"
+
+nav:
+  - Accueil: index.md
+  - Infrastructure:
+      - Vue d'ensemble: infrastructure.md
+  - Jenkins & CI/CD:
+      - Installation Jenkins: jenkins.md
+  - Repo Github:
+      - Utilisation: repo.md
+  - Images Whanos:
+      - Images: image.md
+
+
